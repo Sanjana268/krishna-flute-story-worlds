@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Divasya Kids experience
+- Keep the first Divasya Kids experience as a state-driven scene journey on `/`, with its film and artwork bundled as local assets, so world changes feel like part of one continuous story.
