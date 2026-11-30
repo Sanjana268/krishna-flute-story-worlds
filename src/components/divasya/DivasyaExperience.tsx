@@ -19,18 +19,14 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import ancientHampi from "@/assets/hampi.jpg";
-import ancientKonark from "@/assets/konark.jpg";
-import ancientBrihadisvara from "@/assets/brihadisvara.jpg";
-import ancientMahabalipuram from "@/assets/mahabalipuram.jpg";
-import ancientKhajuraho from "@/assets/khajuraho.jpg";
-import ancientPattadakal from "@/assets/pattadakal.jpg";
 import krishnaDialogue from "@/assets/krishna-dialogue.jpg";
 import krishnaFluteFilm from "@/assets/krishna-flute.mp4";
 import kurukshetra from "@/assets/kurukshetra-world.jpg";
 import vrindavan from "@/assets/vrindavan-world.jpg";
+import { GamesWorld, GitaReaderWorld, StoryLibraryWorld } from "./DivasyaLearningWorlds";
+import { templeWorlds } from "./divasya-content";
 
-type Screen = "welcome" | "home" | "mahabharata" | "story" | "ancient-india";
+type Screen = "welcome" | "home" | "mahabharata" | "story" | "ancient-india" | "gita-reader" | "stories" | "games";
 type StoryChapter = "courage" | "gita" | "cosmic";
 type StoryAnswer = "steady" | "kind";
 
@@ -42,11 +38,11 @@ type Portal = {
 };
 
 const portals: Portal[] = [
-  { title: "Enter the Mahabharata", hint: "A story of courage", icon: BookOpen, destination: "mahabharata" },
-  { title: "Krishna’s Wisdom", hint: "Small truths, big hearts", icon: Sparkles, destination: "story" },
-  { title: "Play with Moru", hint: "A feather-sized surprise", icon: Feather, destination: "moru" },
-  { title: "Explore Ancient India", hint: "Six worlds to discover", icon: Compass, destination: "ancient-india" },
-  { title: "Story Time", hint: "Come a little closer", icon: Headphones, destination: "story" },
+  { title: "Enter the Bhagavad Gita", hint: "A guided 18-chapter journey", icon: BookOpen, destination: "mahabharata" },
+  { title: "Krishna’s Wisdom", hint: "A thought from every chapter", icon: Sparkles, destination: "gita-reader" },
+  { title: "Play with Moru", hint: "Three little challenges", icon: Feather, destination: "games" },
+  { title: "Explore Ancient India", hint: "Ten worlds to discover", icon: Compass, destination: "ancient-india" },
+  { title: "Story Time", hint: "Four tales, one scene at a time", icon: Headphones, destination: "stories" },
   { title: "Creative Garden", hint: "Make something wonderful", icon: Flower2, destination: "garden" },
 ];
 
@@ -56,62 +52,7 @@ const chapters: Array<{ id: StoryChapter; number: string; title: string; note: s
   { id: "cosmic", number: "03", title: "The cosmic vision", note: "A glimpse of wonder beyond the stars." },
 ];
 
-const destinations = [
-  {
-    id: "hampi",
-    name: "Hampi",
-    region: "Karnataka",
-    image: ancientHampi,
-    landmark: "Vijaya Vittala Temple",
-    note: "Stone chariots, quiet rivers, and boulder hills in a golden glow.",
-    detail: "The carved stone chariot still seems ready to begin a journey.",
-  },
-  {
-    id: "konark",
-    name: "Konark",
-    region: "Odisha",
-    image: ancientKonark,
-    landmark: "Sun Temple",
-    note: "Follow the light to the temple built like the Sun’s great chariot.",
-    detail: "The famous stone wheel is a beautiful window into the temple’s story.",
-  },
-  {
-    id: "brihadisvara",
-    name: "Brihadisvara",
-    region: "Tamil Nadu",
-    image: ancientBrihadisvara,
-    landmark: "Brihadisvara Temple",
-    note: "A monumental temple rises into a quiet, rose-gold morning.",
-    detail: "Its towering vimana has watched over Thanjavur for more than a thousand years.",
-  },
-  {
-    id: "mahabalipuram",
-    name: "Mahabalipuram",
-    region: "Tamil Nadu",
-    image: ancientMahabalipuram,
-    landmark: "Shore Temple",
-    note: "Stone stories meet the sea along a bright blue coastline.",
-    detail: "Here, waves and weather have been the temple’s companions for centuries.",
-  },
-  {
-    id: "khajuraho",
-    name: "Khajuraho",
-    region: "Madhya Pradesh",
-    image: ancientKhajuraho,
-    landmark: "Western Group of Temples",
-    note: "Wander among carved stone towers and gardens touched by dawn.",
-    detail: "Thousands of delicate carvings turn the sandstone into a storybook.",
-  },
-  {
-    id: "pattadakal",
-    name: "Pattadakal",
-    region: "Karnataka",
-    image: ancientPattadakal,
-    landmark: "Pattadakal Temple Complex",
-    note: "A peaceful temple town where many architectural ideas meet.",
-    detail: "The group of temples shows how builders shared and blended their ideas.",
-  },
-];
+const destinations = templeWorlds;
 
 const storyLines: Record<Exclude<StoryChapter, "cosmic">, { eyebrow: string; question: string; first: string; second: string }> = {
   courage: {
@@ -524,7 +465,7 @@ function DestinationTrail({
           aria-pressed={index === selected}
           onClick={() => onSelect(index)}
         >
-          <span className="destination-stop__number">0{index + 1}</span><span>{destination.name}</span>
+          <span className="destination-stop__number">{String(index + 1).padStart(2, "0")}</span><span>{destination.name}</span>
         </Button>
       ))}
     </nav>
@@ -560,7 +501,7 @@ function AncientIndiaScreen({
           <WorldButton variant="outline" className="landmark-hotspot" onClick={() => setShowDetail((visible) => !visible)}>
             <MapPin size={17} aria-hidden="true" /> {showDetail ? "Close the story" : "Find a story here"}
           </WorldButton>
-          <span className="landmark-count">WORLD 0{selected + 1} <span>OF 06</span></span>
+          <span className="landmark-count">WORLD {String(selected + 1).padStart(2, "0")} <span>OF {String(destinations.length).padStart(2, "0")}</span></span>
         </div>
         {showDetail ? <p className="landmark-fact" role="status">{destination.detail}</p> : null}
       </section>
@@ -618,6 +559,7 @@ function CreativeGarden({
 export function DivasyaExperience() {
   const [screen, setScreen] = useState<Screen>("welcome");
   const [storyChapter, setStoryChapter] = useState<StoryChapter>("courage");
+  const [gitaChapterNumber, setGitaChapterNumber] = useState(1);
   const [storyAnswer, setStoryAnswer] = useState<StoryAnswer | null>(null);
   const [selectedDestination, setSelectedDestination] = useState(0);
   const [moruCelebrating, setMoruCelebrating] = useState(false);
@@ -663,6 +605,7 @@ export function DivasyaExperience() {
       beginStory("gita");
       return;
     }
+    if (destination === "games") inviteMoru();
     setScreen(destination);
   };
 
@@ -676,7 +619,7 @@ export function DivasyaExperience() {
           onFlute={releaseMelody}
           selectedChapter={storyChapter}
           onSelectChapter={setStoryChapter}
-          onBegin={() => beginStory(storyChapter)}
+          onBegin={() => { setGitaChapterNumber(1); setScreen("gita-reader"); }}
         />
       ) : null}
       {screen === "story" ? (
@@ -699,6 +642,9 @@ export function DivasyaExperience() {
           onSelect={setSelectedDestination}
         />
       ) : null}
+      {screen === "gita-reader" ? <GitaReaderWorld chapterNumber={gitaChapterNumber} onChapterChange={setGitaChapterNumber} onHome={() => setScreen("home")} onFlute={releaseMelody} /> : null}
+      {screen === "stories" ? <StoryLibraryWorld onHome={() => setScreen("home")} onFlute={releaseMelody} /> : null}
+      {screen === "games" ? <GamesWorld onHome={() => setScreen("home")} onFlute={releaseMelody} /> : null}
       {gardenOpen ? <CreativeGarden onClose={() => setGardenOpen(false)} tone={rangoliTone} onTone={setRangoliTone} /> : null}
     </div>
   );

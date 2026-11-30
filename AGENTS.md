@@ -30,4 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Divasya Kids experience
-- Keep the first Divasya Kids experience as a state-driven scene journey on `/`, with its film and artwork bundled as local assets, so world changes feel like part of one continuous story.
+- Keep Divasya on `/` as a state-driven scene journey with locally bundled film and artwork; keep its chapter, story, temple, and game catalogs in a focused content module so the journey remains cohesive and testable.
