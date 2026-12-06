@@ -4,10 +4,6 @@ import {
   ArrowRight,
   Bird,
   BookOpen,
-  Compass,
-  Feather,
-  Flower2,
-  Headphones,
   Heart,
   MapPin,
   Music2,
@@ -15,7 +11,6 @@ import {
   Star,
   WandSparkles,
   X,
-  type LucideIcon,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -25,26 +20,13 @@ import kurukshetra from "@/assets/kurukshetra-world.jpg";
 import vrindavan from "@/assets/vrindavan-world.jpg";
 import { GamesWorld, GitaReaderWorld, StoryLibraryWorld } from "./DivasyaLearningWorlds";
 import { templeWorlds } from "./divasya-content";
+import { AdventureWorldNav } from "./AdventureWorldNav";
+import type { AdventureDestination } from "./divasya-adventures";
+import { WorldMotion } from "./WorldMotion";
 
 type Screen = "welcome" | "home" | "mahabharata" | "story" | "ancient-india" | "gita-reader" | "stories" | "games";
 type StoryChapter = "courage" | "gita" | "cosmic";
 type StoryAnswer = "steady" | "kind";
-
-type Portal = {
-  title: string;
-  hint: string;
-  icon: LucideIcon;
-  destination: Screen | "moru" | "garden";
-};
-
-const portals: Portal[] = [
-  { title: "Enter the Bhagavad Gita", hint: "A guided 18-chapter journey", icon: BookOpen, destination: "mahabharata" },
-  { title: "Krishna’s Wisdom", hint: "A thought from every chapter", icon: Sparkles, destination: "gita-reader" },
-  { title: "Play with Moru", hint: "Three little challenges", icon: Feather, destination: "games" },
-  { title: "Explore Ancient India", hint: "Ten worlds to discover", icon: Compass, destination: "ancient-india" },
-  { title: "Story Time", hint: "Four tales, one scene at a time", icon: Headphones, destination: "stories" },
-  { title: "Creative Garden", hint: "Make something wonderful", icon: Flower2, destination: "garden" },
-];
 
 const chapters: Array<{ id: StoryChapter; number: string; title: string; note: string }> = [
   { id: "courage", number: "01", title: "A warrior’s question", note: "Arjuna pauses before the great choice." },
@@ -245,26 +227,6 @@ function WelcomeScreen({ onEnter, onHome, onFlute, fluteActive }: {
   );
 }
 
-function PortalDock({ onPortal }: { onPortal: (destination: Portal["destination"]) => void }) {
-  return (
-    <nav className="portal-dock" aria-label="Explore Divasya Kids">
-      <div className="portal-dock__heading">
-        <span>Choose your next little adventure</span>
-        <span className="portal-dock__ornament" aria-hidden="true">✦</span>
-      </div>
-      <div className="portal-row">
-        {portals.map(({ title, hint, icon: Icon, destination }) => (
-          <Button key={title} type="button" variant="ghost" className="portal" onClick={() => onPortal(destination)}>
-            <span className="portal__orb"><Icon strokeWidth={1.6} aria-hidden="true" /></span>
-            <span className="portal__text"><span className="portal__title">{title}</span><span className="portal__hint">{hint}</span></span>
-            <ArrowRight className="portal__arrow" size={15} aria-hidden="true" />
-          </Button>
-        ))}
-      </div>
-    </nav>
-  );
-}
-
 function HomeScreen({
   onHome,
   onFlute,
@@ -276,7 +238,7 @@ function HomeScreen({
   onFlute: () => void;
   fluteActive: boolean;
   moruCelebrating: boolean;
-  onPortal: (destination: Portal["destination"]) => void;
+  onPortal: (destination: AdventureDestination) => void;
 }) {
   return (
     <main className="world-stage world-stage--home">
@@ -284,18 +246,19 @@ function HomeScreen({
       <FallingPetals />
       <PetalBurst active={fluteActive} />
       <WorldHeader onHome={onHome} onFlute={onFlute} />
+      <div className="home-journey">
       <section className="home-copy" aria-labelledby="home-title">
         <p className="world-eyebrow"><span className="eyebrow-flower" aria-hidden="true">✿</span> YOUR WORLD OF WONDER</p>
-        <h1 id="home-title">Namaste, <em>Little Explorer!</em></h1>
-        <p className="home-copy__subheading">A magical world of stories and adventures awaits.</p>
-        <div className="home-copy__byline"><span className="home-copy__sparkle"><Star size={15} fill="currentColor" aria-hidden="true" /></span>Follow the music. Find the magic.</div>
+        <h1 id="home-title">Your adventure, <em>with Krishna.</em></h1>
+        <p className="home-copy__subheading">A little wisdom. A little play. A world of wonder.</p>
       </section>
+      <AdventureWorldNav onAdventure={onPortal} />
+      </div>
       <div className={`moru-whisper ${moruCelebrating ? "moru-whisper--active" : ""}`} aria-live="polite">
         <span className="moru-whisper__seal"><Bird size={20} aria-hidden="true" /></span>
         <span>{moruCelebrating ? "Moru found a shining feather!" : "Moru is here for an adventure"}</span>
         {moruCelebrating ? <Sparkles size={15} aria-hidden="true" /> : null}
       </div>
-      <PortalDock onPortal={onPortal} />
     </main>
   );
 }
@@ -326,12 +289,14 @@ function MahabharataScreen({
   selectedChapter,
   onSelectChapter,
   onBegin,
+  onMeet,
 }: {
   onHome: () => void;
   onFlute: () => void;
   selectedChapter: StoryChapter;
   onSelectChapter: (chapter: StoryChapter) => void;
   onBegin: () => void;
+  onMeet: () => void;
 }) {
   const chapter = chapters.find((item) => item.id === selectedChapter) ?? chapters[0];
   if (!chapter) return null;
@@ -340,18 +305,20 @@ function MahabharataScreen({
     <main className="world-stage world-stage--mahabharata">
       <SceneBackdrop image={kurukshetra} imageClassName="world-backdrop__image--battle" />
       <FallingPetals />
+      <WorldMotion theme="wisdom" className="scene-motion" />
       <WorldHeader onHome={onHome} onBack={onHome} onFlute={onFlute} />
       <section className="epic-copy" aria-labelledby="epic-title">
-        <p className="world-eyebrow"><span className="eyebrow-flower" aria-hidden="true">✦</span> THE GITA · A STORY OF COURAGE</p>
-        <h1 id="epic-title">Before the <em>first step.</em></h1>
+        <p className="world-eyebrow"><span className="eyebrow-flower" aria-hidden="true">✦</span> KRISHNA’S WISDOM · THE JOURNEY WITHIN</p>
+        <h1 id="epic-title">Bhagavad <em>Gita.</em></h1>
         <p className="epic-copy__subheading">At the edge of a great choice, Arjuna finds Krishna beside him.</p>
         <div className="chapter-preview" aria-live="polite">
           <span className="chapter-preview__number">{chapter.number}</span>
           <span className="chapter-preview__copy"><strong>{chapter.title}</strong><span>{chapter.note}</span></span>
         </div>
-        <WorldButton className="epic-enter" onClick={onBegin}>
-          Enter this story <ArrowRight size={18} aria-hidden="true" />
-        </WorldButton>
+        <div className="wisdom-actions">
+          <WorldButton className="epic-enter" onClick={onBegin}><BookOpen size={18} aria-hidden="true" /> Read the 18 chapters</WorldButton>
+          <WorldButton variant="outline" className="epic-enter" onClick={onMeet}>Enter Krishna’s story <ArrowRight size={18} aria-hidden="true" /></WorldButton>
+        </div>
       </section>
       <ChapterTrail selected={selectedChapter} onSelect={onSelectChapter} />
       <div className="epic-caption" aria-hidden="true"><span>KURUKSHETRA</span><span> · </span><span>A MOMENT OF STILLNESS</span></div>
@@ -396,6 +363,7 @@ function StoryScreen({
     <main className={`world-stage world-stage--story ${cosmic ? "world-stage--cosmic" : ""}`}>
       <SceneBackdrop image={cosmic ? kurukshetra : krishnaDialogue} imageClassName="world-backdrop__image--dialogue" />
       {cosmic ? <div className="cosmic-sky" aria-hidden="true"><span /><span /><span /><span /><span /><span /><i /><i /></div> : null}
+      <WorldMotion theme={cosmic ? "wisdom" : "story"} className="scene-motion" />
       <FallingPetals />
       <WorldHeader onHome={onHome} onBack={onHome} onFlute={onFlute} />
       <section className={`dialogue-copy ${cosmic ? "dialogue-copy--cosmic" : ""}`} aria-labelledby="dialogue-title">
@@ -490,6 +458,7 @@ function AncientIndiaScreen({
   return (
     <main className="world-stage world-stage--ancient">
       <SceneBackdrop key={destination.id} image={destination.image} imageClassName="world-backdrop__image--landmark" />
+      <WorldMotion key={`motion-${destination.id}`} theme="temple" className="scene-motion" />
       <FallingPetals />
       <WorldHeader onHome={onHome} onBack={onHome} onFlute={onFlute} />
       <section className="landmark-copy" aria-labelledby="landmark-title">
@@ -537,7 +506,7 @@ function CreativeGarden({
           <Button type="button" variant="ghost" size="icon" className="header-icon" aria-label="Close the creative garden" onClick={onClose}><X aria-hidden="true" /></Button>
         </div>
         <div className="garden-making-space">
-          <div className={`rangoli rangoli--${tone}`} aria-label={`${colorChoices.find((choice) => choice.id === tone)?.label} rangoli preview`}>
+          <div key={tone} className={`rangoli rangoli--${tone}`} aria-label={`${colorChoices.find((choice) => choice.id === tone)?.label} rangoli preview`}>
             <span /><span /><span /><span /><span /><span /><i />
           </div>
           <span className="garden-making-space__star garden-making-space__star--one" aria-hidden="true">✦</span>
@@ -592,17 +561,9 @@ export function DivasyaExperience() {
     setScreen("story");
   };
 
-  const choosePortal = (destination: Portal["destination"]) => {
-    if (destination === "moru") {
-      inviteMoru();
-      return;
-    }
+  const choosePortal = (destination: AdventureDestination) => {
     if (destination === "garden") {
       setGardenOpen(true);
-      return;
-    }
-    if (destination === "story") {
-      beginStory("gita");
       return;
     }
     if (destination === "games") inviteMoru();
@@ -620,6 +581,7 @@ export function DivasyaExperience() {
           selectedChapter={storyChapter}
           onSelectChapter={setStoryChapter}
           onBegin={() => { setGitaChapterNumber(1); setScreen("gita-reader"); }}
+          onMeet={() => beginStory(storyChapter)}
         />
       ) : null}
       {screen === "story" ? (
@@ -642,7 +604,7 @@ export function DivasyaExperience() {
           onSelect={setSelectedDestination}
         />
       ) : null}
-      {screen === "gita-reader" ? <GitaReaderWorld chapterNumber={gitaChapterNumber} onChapterChange={setGitaChapterNumber} onHome={() => setScreen("home")} onFlute={releaseMelody} /> : null}
+      {screen === "gita-reader" ? <GitaReaderWorld chapterNumber={gitaChapterNumber} onChapterChange={setGitaChapterNumber} onHome={() => setScreen("home")} onWisdom={() => setScreen("mahabharata")} onFlute={releaseMelody} /> : null}
       {screen === "stories" ? <StoryLibraryWorld onHome={() => setScreen("home")} onFlute={releaseMelody} /> : null}
       {screen === "games" ? <GamesWorld onHome={() => setScreen("home")} onFlute={releaseMelody} /> : null}
       {gardenOpen ? <CreativeGarden onClose={() => setGardenOpen(false)} tone={rangoliTone} onTone={setRangoliTone} /> : null}

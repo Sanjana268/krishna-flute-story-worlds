@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import kurukshetra from "@/assets/kurukshetra-world.jpg";
 import krishnaDialogue from "@/assets/krishna-dialogue.jpg";
 import vrindavan from "@/assets/vrindavan-world.jpg";
+import { WorldMotion } from "./WorldMotion";
 import {
   canMoveRangoliTile,
   createMemoryDeck,
@@ -76,6 +77,7 @@ function FeatureStage({
         <img className="world-backdrop__image" src={image} alt="" width={1440} height={1024} decoding="async" />
       </div>
       <div className="petal-field" aria-hidden="true"><span className="petal" /><span className="petal" /><span className="petal" /><span className="petal" /><span className="petal" /><span className="petal" /><span className="petal" /></div>
+      <WorldMotion theme={feature === "gita" ? "wisdom" : feature === "stories" ? "story" : "feather"} className="scene-motion learning-motion" />
       <LearningHeader onHome={onHome} onFlute={onFlute} />
       {children}
     </main>
@@ -97,11 +99,13 @@ export function GitaReaderWorld({
   onChapterChange,
   onHome,
   onFlute,
+  onWisdom,
 }: {
   chapterNumber: number;
   onChapterChange: (chapterNumber: number) => void;
   onHome: () => void;
   onFlute: () => void;
+  onWisdom: () => void;
 }) {
   const chapter = gitaChapters.find((item) => item.number === chapterNumber) ?? gitaChapters[0];
   if (!chapter) return null;
@@ -110,10 +114,11 @@ export function GitaReaderWorld({
     <FeatureStage feature="gita" image={kurukshetra} onHome={onHome} onFlute={onFlute}>
       <section className="learning-shell gita-shell" aria-label="Bhagavad Gita chapter journey">
         <FeatureIntro
-          eyebrow="THE BHAGAVAD GITA · 18 CHAPTERS"
-          title={<>A story of <em>steady courage.</em></>}
+          eyebrow="KRISHNA’S WISDOM · 18 CHAPTERS"
+          title={<>Bhagavad <em>Gita.</em></>}
           note="An original, child-friendly retelling of each chapter’s central ideas."
         />
+        <Button type="button" variant="outline" className="wisdom-story-link world-button" onClick={onWisdom}><Sparkles size={16} aria-hidden="true" /> Krishna’s story <ArrowRight size={16} aria-hidden="true" /></Button>
         <div className="gita-reader-layout">
           <nav className="chapter-index" aria-label="All 18 Gita chapters">
             <div className="chapter-index__heading"><BookOpen size={16} aria-hidden="true" /><span>Choose a chapter</span></div>
@@ -365,7 +370,6 @@ function RangoliSlide() {
 
 export function GamesWorld({ onHome, onFlute }: { onHome: () => void; onFlute: () => void }) {
   const [selectedGame, setSelectedGame] = useState<GameId>("memory");
-  const tab = gameTabs.find((item) => item.id === selectedGame) ?? gameTabs[0];
 
   return (
     <FeatureStage feature="games" image={vrindavan} onHome={onHome} onFlute={onFlute}>

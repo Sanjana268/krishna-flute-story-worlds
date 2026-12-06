@@ -118,6 +118,8 @@
   --lotus: oklch(0.68 0.15 15);
   --cosmic-background: oklch(0.18 0.073 277);
   --cosmic-foreground: oklch(0.96 0.026 90);
+  --adventure-foreground: oklch(0.98 0.015 90);
+  --adventure-shadow: 0 12px 32px color-mix(in oklab, var(--foreground) 16%, transparent);
 }
 
 .dark {
@@ -575,122 +577,6 @@
   border: 1px solid color-mix(in oklab, var(--saffron) 45%, transparent);
   border-radius: 50%;
   color: var(--color-saffron);
-}
-
-.portal-dock {
-  position: absolute;
-  z-index: 7;
-  right: clamp(16px, 3vw, 48px);
-  bottom: 20px;
-  left: clamp(16px, 3vw, 48px);
-  padding: 13px 21px 16px;
-  border: 1px solid color-mix(in oklab, var(--primary) 13%, transparent);
-  border-radius: 19px;
-  background: color-mix(in oklab, var(--background) 79%, transparent);
-  box-shadow: 0 18px 48px color-mix(in oklab, var(--foreground) 9%, transparent);
-  backdrop-filter: blur(21px);
-}
-
-.portal-dock__heading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding-bottom: 6px;
-  color: color-mix(in oklab, var(--foreground) 63%, transparent);
-  font-size: 10px;
-  font-weight: 600;
-}
-
-.portal-dock__ornament {
-  color: var(--color-saffron);
-  font-size: 12px;
-}
-
-.portal-row {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 5px;
-}
-
-.portal {
-  position: relative;
-  display: flex;
-  min-width: 0;
-  height: auto;
-  min-height: 75px;
-  justify-content: flex-start;
-  gap: 10px;
-  padding: 9px 10px;
-  border-radius: 12px;
-  color: var(--color-foreground);
-  text-align: left;
-  white-space: normal;
-  transition: background-color 250ms ease, transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.portal:hover,
-.portal:focus-visible {
-  background: color-mix(in oklab, var(--secondary) 19%, transparent);
-  color: var(--color-foreground);
-  transform: translateY(-3px);
-}
-
-.portal__orb {
-  display: grid;
-  width: 40px;
-  min-width: 40px;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid color-mix(in oklab, var(--primary) 20%, transparent);
-  border-radius: 50%;
-  color: var(--color-primary);
-  background: color-mix(in oklab, var(--background) 70%, transparent);
-  transition: transform 450ms ease, background-color 300ms ease;
-}
-
-.portal:hover .portal__orb {
-  transform: rotate(-8deg) scale(1.07);
-  background: color-mix(in oklab, var(--secondary) 48%, var(--background));
-}
-
-.portal__orb svg {
-  width: 18px;
-  height: 18px;
-}
-
-.portal__text {
-  display: flex;
-  min-width: 0;
-  flex: 1;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.portal__title {
-  color: var(--color-foreground);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.18;
-  text-wrap: pretty;
-}
-
-.portal__hint {
-  color: var(--color-muted-foreground);
-  font-size: 9px;
-  font-weight: 500;
-  line-height: 1.25;
-}
-
-.portal__arrow {
-  flex-shrink: 0;
-  align-self: center;
-  color: color-mix(in oklab, var(--primary) 55%, transparent);
-  transition: transform 300ms ease;
-}
-
-.portal:hover .portal__arrow {
-  transform: translateX(2px);
 }
 
 .moru-whisper {
@@ -2449,11 +2335,6 @@
   .epic-copy,
   .dialogue-copy,
   .landmark-copy { width: min(580px, 62vw); margin-left: 6vw; }
-  .portal-dock { right: 17px; left: 17px; padding-inline: 12px; }
-  .portal-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .portal { min-height: 62px; }
-  .portal__hint { display: none; }
-  .portal-dock__heading { display: none; }
   .home-copy { padding-bottom: 185px; }
   .moru-whisper { bottom: 181px; }
   .destination-stop { padding-inline: 6px; font-size: 9px; }
@@ -2505,15 +2386,6 @@
   .welcome-caption { display: none; }
   .home-copy { flex: 1; justify-content: flex-start; padding-top: 16vh; padding-bottom: 210px; transform: none; }
   .home-copy__byline { margin-top: 18px; font-size: 10px; }
-  .portal-dock { right: 10px; bottom: 9px; left: 10px; padding: 7px 5px; border-radius: 15px; }
-  .portal-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; }
-  .portal { min-height: 56px; justify-content: center; gap: 5px; padding: 5px 3px; }
-  .portal__orb { width: 30px; min-width: 30px; }
-  .portal__orb svg { width: 15px; height: 15px; }
-  .portal__text { align-items: flex-start; }
-  .portal__title { font-size: 9px; line-height: 1.1; }
-  .portal__hint,
-  .portal__arrow { display: none; }
   .moru-whisper { right: 18px; bottom: 138px; font-size: 9px; }
   .epic-copy { justify-content: flex-start; padding-top: 16vh; padding-bottom: 220px; transform: none; }
   .epic-copy h1 { max-width: 345px; }
@@ -2555,6 +2427,171 @@
   .garden-making-space { min-height: 190px; }
   .garden-palette { gap: 5px; }
   .garden-swatch { flex: 1; justify-content: center; padding-inline: 8px; font-size: 9px; }
+}
+
+/* The adventures occupy the main scene, never a fixed bottom dock. */
+.world-stage--home .world-backdrop__image,
+.world-stage--home .world-backdrop__video { object-position: 80% center; }
+.home-journey {
+  position: relative;
+  z-index: 5;
+  width: min(720px, 57%);
+  margin: 24px 0 48px 5vw;
+}
+.home-journey .home-copy {
+  width: auto;
+  margin: 0 0 26px;
+  padding: 0;
+  transform: none;
+}
+.home-journey .home-copy h1 { max-width: 650px; font-size: 58px; line-height: 1; }
+.home-journey .home-copy h1 em { display: block; }
+.home-journey .home-copy__subheading { max-width: none; margin-top: 14px; font-size: 14px; }
+.home-journey .world-eyebrow { margin-bottom: 13px; letter-spacing: 0; }
+.adventure-worlds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.adventure-entrance {
+  --entrance-tone: var(--primary);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  height: 158px;
+  width: 100%;
+  min-width: 0;
+  align-items: flex-end;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding: 22px;
+  border: 1px solid color-mix(in oklab, var(--adventure-foreground) 40%, transparent);
+  border-radius: 8px;
+  background: var(--entrance-tone);
+  color: var(--adventure-foreground);
+  box-shadow: var(--adventure-shadow);
+  text-align: left;
+  white-space: normal;
+  animation: adventure-unfold 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 350ms ease, box-shadow 350ms ease;
+}
+.adventure-entrance:hover,
+.adventure-entrance:focus-visible { color: var(--adventure-foreground); background: var(--entrance-tone); transform: translateY(-4px); }
+.adventure-entrance--wisdom { grid-column: 1 / -1; height: 190px; }
+.adventure-entrance--feather { --entrance-tone: var(--peacock); animation-delay: 90ms; }
+.adventure-entrance--temple { --entrance-tone: var(--foreground); animation-delay: 180ms; }
+.adventure-entrance--story { --entrance-tone: color-mix(in oklab, var(--lotus) 55%, var(--foreground)); animation-delay: 270ms; }
+.adventure-entrance--lotus { --entrance-tone: color-mix(in oklab, var(--peacock) 68%, var(--foreground)); animation-delay: 360ms; }
+.adventure-entrance__image {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 75% 50%;
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.adventure-entrance:hover .adventure-entrance__image { transform: scale(1.09); }
+.adventure-entrance--wisdom .adventure-entrance__image { object-position: center 53%; }
+.adventure-entrance--temple .adventure-entrance__image { object-position: center 35%; }
+.adventure-entrance--story .adventure-entrance__image { object-position: 65% 32%; }
+.adventure-entrance--lotus .adventure-entrance__image { opacity: 0.3; object-position: left center; }
+.adventure-entrance__veil {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--entrance-tone) 95%, transparent), color-mix(in oklab, var(--entrance-tone) 32%, transparent)), linear-gradient(0deg, color-mix(in oklab, var(--foreground) 78%, transparent), transparent 85%);
+}
+.adventure-entrance__copy { display: flex; position: relative; z-index: 2; flex-direction: column; gap: 5px; max-width: calc(100% - 24px); }
+.adventure-entrance__label { font-size: 9px; font-weight: 600; line-height: 1.4; color: color-mix(in oklab, var(--adventure-foreground) 80%, transparent); }
+.adventure-entrance__title { font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1.05; }
+.adventure-entrance--wisdom .adventure-entrance__title { font-size: 40px; }
+.adventure-entrance__subtitle { font-size: 11px; font-weight: 400; line-height: 1.5; color: color-mix(in oklab, var(--adventure-foreground) 88%, transparent); }
+.adventure-entrance__go { position: absolute; right: 15px; bottom: 20px; display: grid; place-items: center; transition: transform 300ms ease; }
+.adventure-entrance:hover .adventure-entrance__go { transform: translate(3px, -3px); }
+.world-stage--home .moru-whisper { right: 6vw; bottom: auto; top: 76%; }
+
+/* Each entrance has its own animated emblem and visual rhythm. */
+.world-motion { position: absolute; pointer-events: none; width: 140px; height: 140px; }
+.world-motion svg { width: 100%; height: 100%; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.adventure-entrance .world-motion { z-index: -1; right: 0; top: -20px; color: var(--adventure-foreground); opacity: 0.5; }
+.adventure-entrance--wisdom .world-motion { width: 220px; height: 220px; top: -15px; right: 15px; color: var(--saffron); opacity: 0.72; }
+.adventure-entrance--lotus .world-motion { right: -10px; top: -30px; width: 190px; height: 190px; color: var(--saffron); }
+.motion-wheel { transform-origin: 120px 120px; animation: wisdom-wheel 48s linear infinite; }
+.motion-draw { stroke-dasharray: 650; stroke-dashoffset: 650; animation: sacred-line-reveal 2.4s 200ms ease forwards; }
+.motion-glint { transform-origin: center; animation: emblem-glimmer 3s ease-in-out infinite; }
+.motion-feather { transform-origin: 90px 190px; animation: feather-sway 5s ease-in-out infinite; }
+.motion-book { transform-origin: 120px 150px; animation: storybook-float 6s ease-in-out infinite; }
+.motion-lotus { transform-origin: 120px 182px; animation: lotus-breathe 5s ease-in-out infinite; }
+.motion-rays { animation: emblem-glimmer 4s ease-in-out infinite; }
+.scene-motion { z-index: 3; right: 4vw; top: 16%; width: 240px; height: 240px; color: var(--primary); opacity: 0.35; animation: emblem-arrive 1.2s ease both; }
+.world-stage--mahabharata .scene-motion { color: var(--saffron); width: 320px; height: 320px; top: 10%; right: 2%; }
+.world-stage--cosmic .scene-motion { color: var(--cosmic-foreground); }
+.learning-motion { right: 3vw; top: 76px; width: 130px; height: 130px; opacity: 0.3; }
+.wisdom-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.wisdom-actions .epic-enter { margin-top: 0; }
+.wisdom-story-link { align-self: flex-start; width: fit-content; }
+.chapter-book__wisdom-icon { animation: lotus-breathe 4s ease-in-out infinite; }
+.memory-tile--matched > span { animation: match-bloom 550ms ease both; }
+.trail-sequence__tile { animation: trail-step-arrive 550ms ease both; }
+.trail-sequence__tile:nth-child(2) { animation-delay: 80ms; }
+.trail-sequence__tile:nth-child(3) { animation-delay: 160ms; }
+.trail-sequence__tile:nth-child(4) { animation-delay: 240ms; }
+.trail-sequence__tile:nth-child(5) { animation-delay: 320ms; }
+.trail-sequence__tile:nth-child(6) { animation-delay: 400ms; }
+.trail-sequence__tile--question { animation: emblem-glimmer 3s ease-in-out infinite; }
+.garden-making-space .rangoli { animation: garden-flower-open 950ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes adventure-unfold { from { opacity: 0; transform: translateY(30px) perspective(800px) rotateX(8deg); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0); } }
+@keyframes wisdom-wheel { to { transform: rotate(360deg); } }
+@keyframes sacred-line-reveal { to { stroke-dashoffset: 0; } }
+@keyframes emblem-glimmer { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+@keyframes feather-sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(9deg); } }
+@keyframes storybook-float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+@keyframes lotus-breathe { 0%, 100% { transform: scale(0.95); } 50% { transform: scale(1.05); } }
+@keyframes emblem-arrive { from { opacity: 0; transform: scale(0.75) rotate(-15deg); } }
+@keyframes match-bloom { 0% { transform: scale(0.7) rotate(-15deg); } 60% { transform: scale(1.2) rotate(8deg); } 100% { transform: none; } }
+@keyframes trail-step-arrive { from { opacity: 0; transform: translateY(-18px) rotate(-8deg); } to { opacity: 1; transform: none; } }
+@keyframes garden-flower-open { from { opacity: 0; transform: scale(0.45) rotate(-60deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+
+@media (min-width: 1700px) {
+  .home-journey { width: 760px; margin-top: 45px; }
+  .home-journey .home-copy h1 { font-size: 68px; }
+  .adventure-entrance { height: 180px; }
+  .adventure-entrance--wisdom { height: 220px; }
+}
+@media (max-width: 1050px) {
+  .home-journey { width: 64%; margin-left: 4vw; }
+  .adventure-entrance { padding: 18px; }
+  .adventure-entrance__title { font-size: 25px; }
+  .adventure-entrance__subtitle { font-size: 10px; }
+}
+@media (max-width: 650px) {
+  .world-stage--home .world-backdrop { height: 430px; }
+  .world-stage--home .world-backdrop__image,
+  .world-stage--home .world-backdrop__video { object-position: 78% 30%; }
+  .world-stage--home::after { background: linear-gradient(0deg, var(--background) 0%, color-mix(in oklab, var(--background) 85%, transparent) 38%, transparent 77%), linear-gradient(90deg, color-mix(in oklab, var(--background) 68%, transparent), transparent 85%); }
+  .world-stage--cosmic::after { background: linear-gradient(0deg, var(--cosmic-background), color-mix(in oklab, var(--cosmic-background) 65%, transparent) 80%); }
+  .home-journey { width: auto; margin: 165px 16px 24px; }
+  .home-journey .home-copy { margin: 0 0 20px; }
+  .home-journey .home-copy h1 { max-width: 380px; font-size: 42px; }
+  .home-journey .home-copy .world-eyebrow { font-size: 9px; margin-bottom: 9px; }
+  .home-journey .home-copy__subheading { font-size: 12px; line-height: 1.5; max-width: 280px; margin-top: 10px; }
+  .adventure-worlds { gap: 10px; }
+  .adventure-entrance { height: 146px; padding: 13px 12px; }
+  .adventure-entrance--wisdom { height: 165px; padding: 20px; }
+  .adventure-entrance__copy { max-width: calc(100% - 6px); gap: 6px; }
+  .adventure-entrance__title { font-size: 23px; }
+  .adventure-entrance--wisdom .adventure-entrance__title { font-size: 35px; }
+  .adventure-entrance__label { font-size: 8px; }
+  .adventure-entrance__subtitle { font-size: 10px; line-height: 1.4; max-width: 140px; }
+  .adventure-entrance--wisdom .adventure-entrance__subtitle { max-width: none; }
+  .adventure-entrance__go { right: 8px; top: 12px; bottom: auto; }
+  .adventure-entrance--wisdom .adventure-entrance__go { top: auto; bottom: 24px; right: 18px; }
+  .adventure-entrance .world-motion { width: 110px; height: 110px; top: -14px; right: -14px; opacity: 0.4; }
+  .adventure-entrance--wisdom .world-motion { width: 180px; height: 180px; top: -5px; right: -5px; }
+  .world-stage--home .moru-whisper { display: none; }
+  .scene-motion { width: 150px; height: 150px; top: 90px; right: 0; opacity: 0.3; }
+  .world-stage--mahabharata .scene-motion { width: 190px; height: 190px; top: 80px; }
+  .learning-motion { width: 80px; height: 80px; right: 0; top: 78px; opacity: 0.16; }
+  .wisdom-actions { gap: 8px; margin-top: 16px; }
+  .wisdom-actions .world-button { min-height: 44px; padding: 0 15px; font-size: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

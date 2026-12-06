@@ -31,3 +31,5 @@ use the editor.
 
 ## Divasya Kids experience
 - Keep Divasya on `/` as a state-driven scene journey with locally bundled film and artwork; keep its chapter, story, temple, and game catalogs in a focused content module so the journey remains cohesive and testable.
+- Keep the five home adventure destinations in `divasya-adventures.ts`; the Gita reader and interactive Krishna moments share one entrance so navigation cannot duplicate the wisdom feature.
+- Reuse `WorldMotion` for theme-specific SVG line animations and honor the global reduced-motion preference to keep scene effects lightweight and accessible.
