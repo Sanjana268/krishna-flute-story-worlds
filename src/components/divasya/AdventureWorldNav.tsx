@@ -8,7 +8,8 @@ export function AdventureWorldNav({ onAdventure }: { onAdventure: (destination: 
     <nav className="adventure-worlds" aria-label="Explore Divasya Kids">
       {divasyaAdventures.map((adventure) => (
         <Button key={adventure.id} type="button" variant="ghost" className={`adventure-entrance adventure-entrance--${adventure.id}`} onClick={() => onAdventure(adventure.destination)}>
-          <img className="adventure-entrance__image" src={adventure.image} alt="" aria-hidden="true" />
+          <img className="adventure-entrance__image" src={adventure.image} alt="" aria-hidden="true" width={1440} height={1024} />
+          <span className="adventure-entrance__spark-trail" aria-hidden="true"><i /><i /><i /><i /></span>
           <span className="adventure-entrance__veil" aria-hidden="true" />
           <WorldMotion theme={adventure.id} />
           <span className="adventure-entrance__copy">

@@ -23,6 +23,7 @@ import { templeWorlds } from "./divasya-content";
 import { AdventureWorldNav } from "./AdventureWorldNav";
 import type { AdventureDestination } from "./divasya-adventures";
 import { WorldMotion } from "./WorldMotion";
+import { LivingWorld, SceneBackdrop, TemplePortrait } from "./LivingScene";
 
 type Screen = "welcome" | "home" | "mahabharata" | "story" | "ancient-india" | "gita-reader" | "stories" | "games";
 type StoryChapter = "courage" | "gita" | "cosmic";
@@ -50,57 +51,6 @@ const storyLines: Record<Exclude<StoryChapter, "cosmic">, { eyebrow: string; que
     second: "Ask a friend for a little help.",
   },
 };
-
-function SceneBackdrop({
-  image,
-  video,
-  imageClassName = "",
-}: {
-  image: string;
-  video?: string;
-  imageClassName?: string;
-}) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [videoFailed, setVideoFailed] = useState(false);
-
-  useEffect(() => {
-    const element = videoRef.current;
-    if (!element) return;
-
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncMotionPreference = () => {
-      if (motionPreference.matches) {
-        element.pause();
-      } else {
-        void element.play().catch(() => undefined);
-      }
-    };
-
-    syncMotionPreference();
-    motionPreference.addEventListener("change", syncMotionPreference);
-    return () => motionPreference.removeEventListener("change", syncMotionPreference);
-  }, [video]);
-
-  return (
-    <div className="world-backdrop" aria-hidden="true">
-      <img className={`world-backdrop__image ${imageClassName}`} src={image} alt="" />
-      {video && !videoFailed ? (
-        <video
-          ref={videoRef}
-          className="world-backdrop__video"
-          src={video}
-          poster={image}
-          muted
-          autoPlay
-          loop
-          playsInline
-          preload="metadata"
-          onError={() => setVideoFailed(true)}
-        />
-      ) : null}
-    </div>
-  );
-}
 
 function FallingPetals() {
   return (
@@ -461,18 +411,19 @@ function AncientIndiaScreen({
       <WorldMotion key={`motion-${destination.id}`} theme="temple" className="scene-motion" />
       <FallingPetals />
       <WorldHeader onHome={onHome} onBack={onHome} onFlute={onFlute} />
+      <TemplePortrait key={`portrait-${destination.id}`} image={destination.image} name={destination.name} landmark={destination.landmark} />
       <section className="landmark-copy" aria-labelledby="landmark-title">
         <p className="world-eyebrow"><span className="eyebrow-flower" aria-hidden="true">✧</span> JOURNEY THROUGH ANCIENT INDIA</p>
         <h1 id="landmark-title">Discover <em>{destination.name}.</em></h1>
         <p className="landmark-copy__region">{destination.landmark}<span>·</span>{destination.region}</p>
         <p className="landmark-copy__note">{destination.note}</p>
         <div className="landmark-actions">
-          <WorldButton variant="outline" className="landmark-hotspot" onClick={() => setShowDetail((visible) => !visible)}>
-            <MapPin size={17} aria-hidden="true" /> {showDetail ? "Close the story" : "Find a story here"}
-          </WorldButton>
+          <Button type="button" variant="outline" className="world-button landmark-hotspot" aria-expanded={showDetail} aria-controls="temple-discovery" onClick={() => setShowDetail((visible) => !visible)}>
+            <MapPin size={17} aria-hidden="true" /> {showDetail ? "Close the story" : "Discover this temple"}
+          </Button>
           <span className="landmark-count">WORLD {String(selected + 1).padStart(2, "0")} <span>OF {String(destinations.length).padStart(2, "0")}</span></span>
         </div>
-        {showDetail ? <p className="landmark-fact" role="status">{destination.detail}</p> : null}
+        {showDetail ? <div id="temple-discovery" className="landmark-fact" role="status"><strong>What makes it special</strong><p>{destination.detail}</p><span>Look closely</span><p>{destination.id === "meenakshi" ? "Can you spot the sculpted figures covering the colorful towers?" : destination.id === "konark" ? "Look for the great carved wheels that make the temple resemble a chariot." : destination.id === "hampi" ? "Find the stone chariot and notice the shapes carved into its wheels." : "Notice the tower, the carved stone, and the landscape around the temple. What catches your eye first?"}</p></div> : null}
       </section>
       <DestinationTrail selected={selected} onSelect={(index) => { onSelect(index); setShowDetail(false); }} />
       <div className="landmark-caption" aria-hidden="true"><span>ANCIENT INDIA</span><span> · </span><span>ONE WORLD AT A TIME</span></div>
@@ -571,7 +522,7 @@ export function DivasyaExperience() {
   };
 
   return (
-    <div className="divasya-app">
+    <LivingWorld>
       {screen === "welcome" ? <WelcomeScreen onEnter={() => setScreen("home")} onHome={() => setScreen("home")} onFlute={releaseMelody} fluteActive={fluteActive} /> : null}
       {screen === "home" ? <HomeScreen onHome={() => setScreen("home")} onFlute={releaseMelody} fluteActive={fluteActive} moruCelebrating={moruCelebrating} onPortal={choosePortal} /> : null}
       {screen === "mahabharata" ? (
@@ -608,6 +559,6 @@ export function DivasyaExperience() {
       {screen === "stories" ? <StoryLibraryWorld onHome={() => setScreen("home")} onFlute={releaseMelody} /> : null}
       {screen === "games" ? <GamesWorld onHome={() => setScreen("home")} onFlute={releaseMelody} /> : null}
       {gardenOpen ? <CreativeGarden onClose={() => setGardenOpen(false)} tone={rangoliTone} onTone={setRangoliTone} /> : null}
-    </div>
+    </LivingWorld>
   );
 }

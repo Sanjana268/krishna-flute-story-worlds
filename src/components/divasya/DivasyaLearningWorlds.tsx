@@ -16,6 +16,7 @@ import kurukshetra from "@/assets/kurukshetra-world.jpg";
 import krishnaDialogue from "@/assets/krishna-dialogue.jpg";
 import vrindavan from "@/assets/vrindavan-world.jpg";
 import { WorldMotion } from "./WorldMotion";
+import { SceneBackdrop } from "./LivingScene";
 import {
   canMoveRangoliTile,
   createMemoryDeck,
@@ -73,9 +74,7 @@ function FeatureStage({
 }) {
   return (
     <main className={`world-stage learning-scene learning-scene--${feature}`}>
-      <div className="world-backdrop" aria-hidden="true">
-        <img className="world-backdrop__image" src={image} alt="" width={1440} height={1024} decoding="async" />
-      </div>
+      <SceneBackdrop image={image} />
       <div className="petal-field" aria-hidden="true"><span className="petal" /><span className="petal" /><span className="petal" /><span className="petal" /><span className="petal" /><span className="petal" /><span className="petal" /></div>
       <WorldMotion theme={feature === "gita" ? "wisdom" : feature === "stories" ? "story" : "feather"} className="scene-motion learning-motion" />
       <LearningHeader onHome={onHome} onFlute={onFlute} />

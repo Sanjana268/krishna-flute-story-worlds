@@ -1,5 +1,10 @@
 # Divasya Kids adventures
 
+- [x] Add pointer-responsive scene depth, animated entrance trails, and a shared pause control.
+- [x] Add unobscured temple portraits and useful discovery prompts.
+- [ ] Generate chariot, speaking-character, and temple films; waits for media spending approval in Project Build on the web.
+- [x] Verify this motion update on desktop/mobile and save it.
+
 - [x] Add original child-friendly content for all 18 Bhagavad Gita chapters.
 - [x] Build four multi-part stories and three playable puzzles/games.
 - [x] Expand the temple explorer to ten worlds with four new local illustrations.
